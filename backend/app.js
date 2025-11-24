@@ -3,6 +3,9 @@ import logger from "morgan";
 import cors from "cors";
 import "dotenv/config";
 
+import authRouter from "./routes/auth-router.js";
+
+
 // Init app environment
 const app = express();
 const formatsLogger = app.get("env") === "development" ? "dev" : "short";
@@ -13,6 +16,7 @@ app.use(cors())
 app.use(express.json())
 
 // Routes
+app.use("/api/auth", authRouter)
 
 // 404 handler
 app.use((req, res) => {
